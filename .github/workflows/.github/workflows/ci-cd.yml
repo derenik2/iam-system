@@ -1,0 +1,33 @@
+name: CI/CD for IAM System
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build job
+        run: |
+          echo "Building the application..."
+          sleep 90  # имитируем сборку 1м30с
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test job
+        run: |
+          echo "Running tests..."
+          sleep 20  # имитируем тесты 21с
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy job
+        run: |
+          echo "Deploying to server..."
+          sleep 30  # имитируем деплой 33с
